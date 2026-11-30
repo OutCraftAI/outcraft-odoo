@@ -1,82 +1,128 @@
 <section class="container" style="padding: 24px 16px;">
+
+    <!-- HERO: answer-first definition (what it is, who it is for, what it does) -->
     <div class="row">
-        <div class="col-12 text-center" style="margin-bottom: 24px;">
-            <h2 style="color: #181638; font-weight: 700;">Outcraft Cart Recovery</h2>
-            <p class="lead" style="color: #555;">
-                Send abandoned eCommerce carts to Outcraft, whose AI agents call, text and email the shopper
-                to help them finish the order. Confirmed orders are sent too, so outreach stops as soon as
-                the shopper pays.
+        <div class="col-12 text-center" style="margin-bottom: 8px;">
+            <h2 style="color: #181638; font-weight: 700;">Abandoned Cart Recovery for Odoo with AI Phone Calls, SMS and Email</h2>
+            <p class="lead" style="color: #444444; margin-top: 12px;">
+                This module connects your Odoo 20 eCommerce store to Outcraft, an AI sales agent for ecommerce stores.
+                When a shopper leaves a cart, Outcraft calls and messages them to help them finish the order.
+                When the order is paid, outreach stops automatically.
+            </p>
+            <p style="color: #555555; font-size: 15px;">
+                Odoo 20.0 · Odoo.sh and On-Premise · Free module (LGPL-3) · Requires an Outcraft account
             </p>
         </div>
     </div>
 
+    <!-- PROBLEM / WHY -->
+    <div class="row" style="margin-top: 24px; margin-bottom: 24px;">
+        <div class="col-12">
+            <h3 style="color: #181638;">Why recover abandoned carts with AI calls instead of email alone</h3>
+            <p>
+                Odoo eCommerce keeps abandoned carts as draft sales orders, and most abandoned cart modules for Odoo
+                send reminder emails. Many shoppers never open those emails. This module sends each abandoned cart
+                that has a phone number to Outcraft, whose AI sales agent reaches the shopper by phone call, SMS and email,
+                answers their questions, and sends them a link that reopens their exact cart.
+            </p>
+            <p>
+                Outcraft has recovered $74M+ in revenue for 200+ ecommerce brands.
+            </p>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
     <div class="row" style="margin-bottom: 24px;">
+        <div class="col-12">
+            <h3 style="color: #181638;">How abandoned cart recovery works in Odoo</h3>
+        </div>
         <div class="col-md-4" style="padding: 8px;">
             <div style="border: 1px solid #e3e3ef; border-radius: 8px; padding: 16px;">
-                <h4 style="color: #181638;">Abandoned carts</h4>
-                <p>Every 15 minutes, website carts that have a phone number and have not changed for 60 minutes
-                    (configurable) are sent to Outcraft once, with a link that reopens the cart.</p>
+                <h4 style="color: #181638;">1. Odoo detects the abandoned cart</h4>
+                <p>Every 15 minutes, website carts that have a phone number and have not changed for 60 minutes (configurable) are sent to Outcraft once, with a link that reopens the cart.</p>
             </div>
         </div>
         <div class="col-md-4" style="padding: 8px;">
             <div style="border: 1px solid #e3e3ef; border-radius: 8px; padding: 16px;">
-                <h4 style="color: #181638;">Confirmed orders</h4>
-                <p>When a website order is confirmed, it is sent with the same id as its cart, so Outcraft
-                    stops contacting that shopper and can report recovered revenue.</p>
+                <h4 style="color: #181638;">2. Outcraft contacts the shopper</h4>
+                <p>Outcraft's AI sales agent calls and messages the shopper on your behalf, using the cart contents, totals and applied discount codes to personalise the conversation.</p>
             </div>
         </div>
         <div class="col-md-4" style="padding: 8px;">
             <div style="border: 1px solid #e3e3ef; border-radius: 8px; padding: 16px;">
-                <h4 style="color: #181638;">Checkout is never slowed down</h4>
-                <p>Nothing is sent from the checkout itself. A scheduled action sends events in the background
-                    with a short timeout and retries failed sends on its next run.</p>
+                <h4 style="color: #181638;">3. Outreach stops at payment</h4>
+                <p>When the website order is confirmed, it is sent right away with the same id as its cart, so Outcraft stops contacting that shopper and reports the recovered revenue.</p>
             </div>
         </div>
     </div>
 
+    <!-- FEATURES -->
     <div class="row" style="margin-bottom: 24px;">
         <div class="col-12">
-            <h3 style="color: #181638;">Requirements</h3>
+            <h3 style="color: #181638;">Features</h3>
             <ul>
-                <li><b>An Outcraft account.</b> This module only sends events; the calls, SMS and emails are made by
-                    Outcraft, a separate service. Without an account the module does nothing.</li>
-                <li>Odoo 20.0 with the eCommerce app (<code>website_sale</code>).</li>
-                <li>Odoo on-premise or Odoo.sh. Like every third-party module that contains Python code, it cannot
-                    be installed on Odoo Online (SaaS).</li>
+                <li><b>Automatic abandoned cart detection</b> for Odoo website carts, with a configurable "Abandoned after" delay (default 60 minutes).</li>
+                <li><b>One event per cart.</b> Each abandoned cart is sent to Outcraft only once, so a shopper never gets a second recovery sequence for the same cart.</li>
+                <li><b>Cart recovery link</b> that reopens the shopper's exact cart in your Odoo store.</li>
+                <li><b>Confirmed order sync</b> so Outcraft stops outreach as soon as the shopper pays and can report recovered revenue.</li>
+                <li><b>Checkout is never slowed down.</b> Nothing is sent from the checkout itself; a scheduled action sends events in the background with a short timeout and retries failed sends on its next run.</li>
+                <li><b>Coupon and promotion codes</b> applied to the cart are included, so the conversation reflects the shopper's real price.</li>
+                <li><b>Send test event</b> button to confirm the connection without contacting anyone.</li>
+                <li><b>Opt-in by design.</b> Nothing is sent until you tick the box and set a URL, and carts from before that moment are never sent.</li>
             </ul>
         </div>
     </div>
 
+    <!-- SCREENSHOTS: uncomment once the PNGs exist in static/description/ and are listed in the manifest "images" key
     <div class="row" style="margin-bottom: 24px;">
         <div class="col-12">
-            <h3 style="color: #181638;">Setup</h3>
-            <ol>
-                <li>In Outcraft, create an abandoned-checkout campaign with a <b>Custom API</b> trigger and copy its
-                    URL, shown under <b>Send events to this endpoint</b>. It looks like <code>https://app.outcraft.ai/api/v1/trigger/&lt;token&gt;</code>.</li>
-                <li>Install this module.</li>
-                <li>Go to <b>Website &gt; Configuration &gt; Settings</b>, find <b>Send carts to Outcraft</b>, tick the
-                    box, paste the trigger URL and save. The same steps are shown right there in the settings.</li>
-                <li>Click <b>Send test event</b>. Outcraft receives a sample cart followed by its completion, so the
-                    connection shows up in Outcraft and no one is contacted.</li>
-                <li>Optionally change <b>Abandoned after</b> (default 60 minutes).</li>
-            </ol>
-            <p>Nothing is sent until the box is ticked and a URL is set. Carts and orders from before that moment are
-                never sent. Untick the box to stop sending at any time.</p>
+            <h3 style="color: #181638;">Screenshots</h3>
+            <p><b>Send carts to Outcraft</b> in Website &gt; Configuration &gt; Settings</p>
+            <img src="settings_send_carts_to_outcraft.png" class="img-fluid" alt="Odoo Website settings with the Send carts to Outcraft option, trigger URL and Abandoned after delay" style="border: 1px solid #e3e3ef; margin-bottom: 24px;"/>
+            <p><b>Abandoned cart events</b> arriving in Outcraft</p>
+            <img src="outcraft_abandoned_cart_events.png" class="img-fluid" alt="Outcraft campaign showing abandoned carts received from Odoo eCommerce" style="border: 1px solid #e3e3ef; margin-bottom: 24px;"/>
+        </div>
+    </div>
+    -->
+
+    <!-- REQUIREMENTS -->
+    <div class="row" style="margin-bottom: 24px;">
+        <div class="col-12">
+            <h3 style="color: #181638;">Requirements</h3>
+            <ul>
+                <li><b>An Outcraft account.</b> This module only sends events; the calls, SMS and emails are made by Outcraft, a separate service. Without an account the module does nothing.</li>
+                <li>Odoo 20.0 with the eCommerce app (<code>website_sale</code>).</li>
+                <li>Odoo on-premise or Odoo.sh. Like every third-party module that contains Python code, it cannot be installed on Odoo Online (SaaS).</li>
+            </ul>
         </div>
     </div>
 
+    <!-- SETUP -->
+    <div class="row" style="margin-bottom: 24px;">
+        <div class="col-12">
+            <h3 style="color: #181638;">Setup (about 5 minutes)</h3>
+            <ol>
+                <li>In Outcraft, create an abandoned-checkout campaign with a <b>Custom API</b> trigger and copy its URL, shown under <b>Send events to this endpoint</b>. It looks like <code>https://app.outcraft.ai/api/v1/trigger/&lt;token&gt;</code>.</li>
+                <li>Install this module.</li>
+                <li>Go to <b>Website &gt; Configuration &gt; Settings</b>, find <b>Send carts to Outcraft</b>, tick the box, paste the trigger URL and save. The same steps are shown right there in the settings.</li>
+                <li>Click <b>Send test event</b>. Outcraft receives a sample cart followed by its completion, so the connection shows up in Outcraft and no one is contacted.</li>
+                <li>Optionally change <b>Abandoned after</b> (default 60 minutes).</li>
+            </ol>
+            <p>Untick the box to stop sending at any time.</p>
+        </div>
+    </div>
+
+    <!-- DATA -->
     <div class="row" style="margin-bottom: 24px;">
         <div class="col-12">
             <h3 style="color: #181638;">Data sent to Outcraft</h3>
-            <p>Each event is an HTTPS POST of JSON to the trigger URL you configured. Nothing else is sent, and no
-                data is sent anywhere else.</p>
+            <p>Each event is an HTTPS POST of JSON to the trigger URL you configured. Nothing else is sent, and no data is sent anywhere else.</p>
             <table class="table table-sm table-bordered">
                 <thead>
                     <tr><th>When</th><th>Event</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>A website cart with a phone number is left untouched for the configured time
-                        (sent once per cart)</td><td><code>checkout/updated</code></td></tr>
+                    <tr><td>A website cart with a phone number is left untouched for the configured time (sent once per cart)</td><td><code>checkout/updated</code></td></tr>
                     <tr><td>A website order is confirmed</td><td><code>checkout/completed</code></td></tr>
                 </tbody>
             </table>
@@ -94,15 +140,51 @@
                     <tr><td>Cart link</td><td>A link that reopens this cart (abandoned carts only)</td></tr>
                 </tbody>
             </table>
-            <p>Outcraft uses this data to contact the shopper on your behalf and to report results. See the privacy
-                policy on outcraft.ai for how Outcraft processes it.</p>
+            <p>Outcraft uses this data to contact the shopper on your behalf and to report results. Outcraft is GDPR compliant; see the privacy policy on outcraft.ai for how Outcraft processes this data.</p>
         </div>
     </div>
 
+    <!-- FAQ: one question per heading, answer in the first sentence (built for AI answer extraction) -->
+    <div class="row" style="margin-bottom: 24px;">
+        <div class="col-12">
+            <h3 style="color: #181638;">Frequently asked questions</h3>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">How do I recover abandoned carts in Odoo?</h4>
+            <p>Install this module, connect it to an Outcraft campaign, and Odoo will send every abandoned website cart with a phone number to Outcraft, whose AI sales agent calls and messages the shopper with a link back to their cart.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">When is an Odoo cart considered abandoned?</h4>
+            <p>A website cart counts as abandoned when it has a phone number and has not changed for the "Abandoned after" delay, which is 60 minutes by default and can be changed in Website settings.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">Which channels does Outcraft use to contact shoppers?</h4>
+            <p>Outcraft contacts shoppers by AI phone call, SMS and email; the channels and timing are set in your Outcraft campaign, not in Odoo.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">Are carts without a phone number sent?</h4>
+            <p>No. Only website carts that have a phone number are sent to Outcraft.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">What happens when the shopper completes the order?</h4>
+            <p>The confirmed order is sent to Outcraft right away with the same id as its cart, so Outcraft stops all outreach to that shopper and counts the order as recovered revenue.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">Does this module slow down my Odoo checkout?</h4>
+            <p>No. Nothing is sent during checkout; a scheduled action sends events in the background and retries any failed send on its next run.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">Does it work on Odoo Online?</h4>
+            <p>No. Like every third-party module that contains Python code, it runs on Odoo.sh and on-premise installations only.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">Does the module send emails or SMS from Odoo?</h4>
+            <p>No. The module only sends cart and order events to Outcraft; all calls, SMS and emails are made by Outcraft.</p>
+
+            <h4 style="color: #181638; font-size: 18px; margin-top: 20px;">How much does it cost?</h4>
+            <p>The Odoo module is free (LGPL-3); the abandoned cart outreach itself requires an Outcraft account.</p>
+        </div>
+    </div>
+
+    <!-- SUPPORT -->
     <div class="row">
         <div class="col-12">
             <h3 style="color: #181638;">Support</h3>
-            <p>Questions or problems: <a href="mailto:hey@outcraft.ai">hey@outcraft.ai</a></p>
+            <p>Questions, setup help or problems: <a href="mailto:hey@outcraft.ai">hey@outcraft.ai</a></p>
+            <p style="color: #555555;">Outcraft is an AI sales agent for ecommerce stores that calls and messages shoppers to recover abandoned checkouts, win back failed payments, and upsell after purchase.</p>
         </div>
     </div>
+
 </section>

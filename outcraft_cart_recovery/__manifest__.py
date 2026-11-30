@@ -1,7 +1,10 @@
 {
-    "name": "Outcraft Cart Recovery",
-    "version": "20.0.1.0.0",
-    "summary": "Send abandoned eCommerce carts to Outcraft for AI call, SMS and email recovery",
+    "name": "Abandoned Cart Recovery",
+    "version": "20.0.1.0.1",
+    "summary": (
+        "Recover abandoned Odoo eCommerce carts with AI phone calls, SMS and email "
+        "from Outcraft's AI sales agent. Outreach stops when the order is paid."
+    ),
     "description": """
 Sends abandoned website carts and confirmed website orders to your Outcraft
 "Custom API" trigger. Requires an Outcraft account.
@@ -13,7 +16,7 @@ lines (product id, name, quantity, unit price), totals (total, tax, shipping,
 currency), applied discount codes, shipping address, and a link back to the
 cart. Only carts with a phone number are sent as abandoned.
 """,
-    "category": "Website/Website",
+    "category": "Website/eCommerce",
     "author": "Outcraft",
     "website": "https://outcraft.ai",
     "support": "hey@outcraft.ai",

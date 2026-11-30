@@ -4,7 +4,7 @@ A free Odoo 20.0 module (`outcraft_cart_recovery`) that sends abandoned eCommerc
 
 The module runs on the merchant's Odoo server. It POSTs JSON to the trigger URL the merchant pastes in and does nothing else.
 
-- Odoo version: **20.0** (the git branch is `20.0`, module version `20.0.1.0.0`)
+- Odoo version: **20.0** (the git branch is `20.0`, module version `20.0.1.0.1`)
 - Depends on: `website_sale` (eCommerce) and `phone_validation` (standard, auto-installed with eCommerce)
 - License: LGPL-3. Free: the manifest has no `price`.
 
@@ -57,30 +57,18 @@ Every event is a JSON POST to the configured trigger URL, and nothing goes anywh
 | `cart_link` | cart recovery link (abandoned carts only) |
 | `context.odoo_order` | order reference, e.g. `S00042` |
 
-## Store listing draft (apps.odoo.com)
+## Store listing (apps.odoo.com)
 
-**Name** (25 characters max): `Outcraft Cart Recovery` (22)
+The listing content was written by marketing for SEO/GEO (search engines and AI answer engines).
 
-**Short description / summary**
-> Send abandoned eCommerce carts to Outcraft for AI call, SMS and email recovery
+**Name** (25 characters max, no company name): `Abandoned Cart Recovery` (23). The technical name stays `outcraft_cart_recovery`, because renaming the folder would create a new listing at a new URL.
 
-**Full description** (this is what `static/description/index.html` contains)
+**Summary** (shown under the name in store search results)
+> Recover abandoned Odoo eCommerce carts with AI phone calls, SMS and email from Outcraft's AI sales agent. Outreach stops when the order is paid.
 
-> **Outcraft Cart Recovery**
->
-> Send abandoned eCommerce carts to Outcraft, whose AI agents call, text and email the shopper to help them finish the order. Confirmed orders are sent too, so outreach stops as soon as the shopper pays.
->
-> - **Abandoned carts.** Every 15 minutes, website carts that have a phone number and have not changed for 60 minutes (configurable) are sent to Outcraft once, with a link that reopens the cart.
-> - **Confirmed orders.** When a website order is confirmed, it is sent with the same id as its cart. Outcraft then stops contacting that shopper and can report recovered revenue.
-> - **Checkout is never slowed down.** Nothing is sent from the checkout itself. A scheduled action sends events in the background with a short timeout and retries failed sends on its next run.
->
-> **Requirements:** an Outcraft account (this module only sends events; the calls, SMS and emails are made by Outcraft, a separate service), Odoo 20.0 with eCommerce, and Odoo on-premise or Odoo.sh. Like every third-party module that contains Python code, it can't be installed on Odoo Online.
->
-> **Setup:** create a Custom API trigger in Outcraft, install the module, then in Website › Configuration › Settings tick "Send carts to Outcraft" and paste the trigger URL.
->
-> **Data sent to Outcraft:** order id and reference, customer name, phone, email, country, language and timezone, cart lines (product id, name, quantity, unit price), totals (total, tax, shipping, currency), applied discount codes, shipping address, and a link that reopens the cart. Data is sent only after the administrator opts in, and only to the trigger URL they configure.
+**Category:** `Website/eCommerce`, next to the other abandoned cart apps.
 
-**What data is sent:** see the table above. The same list appears in the manifest `description`, in `index.html` and in the opt-in setting itself, as Odoo's vendor guidelines require for apps that send data to an external service.
+**Full description:** `static/description/index.html`. It covers what the module is, how it works, features, requirements, setup, data sent and an FAQ. Store rules: Bootstrap 4 classes, inline styles only for color, font, margin, padding and border, no JavaScript, no external links (only `mailto:`). Keep the facts in it (15-minute cron, 60-minute default delay, phone required, data fields) in sync with the code. A commented-out Screenshots block is waiting for two screenshots that haven't been made yet.
 
 ### Listing assets
 
